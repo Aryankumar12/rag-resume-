@@ -1,0 +1,22 @@
+# Secret API Keys (CRITICAL)
+.env
+*.env
+backend/.env
+
+# Dependencies (Heavy files)
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# Uploaded PDFs & Temp Files
+uploads/
+backend/uploads/
+!uploads/.gitkeep
+
+# Build Outputs
+dist/
+frontend/dist/
+
+# OS/Editor Junk
+.DS_Store
+.vscode/

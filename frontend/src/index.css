@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+/* ── Custom Theme ── */
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --color-surface: #0a0a0f;
+  --color-surface-raised: #12121a;
+  --color-surface-overlay: #1a1a25;
+}
+
+/* ── Base Layer ── */
+@layer base {
+  *, *::before, *::after {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.08) transparent;
+  }
+
+  body {
+    @apply bg-surface text-gray-300 font-sans antialiased;
+    margin: 0;
+  }
+
+  body.light {
+    @apply bg-gray-50 text-gray-700;
+    --color-surface: #f9fafb;
+    --color-surface-raised: #ffffff;
+    --color-surface-overlay: #f3f4f6;
+  }
+
+  /* Light mode overrides for text visibility */
+  body.light .text-gray-200 { color: #374151; }
+  body.light .text-gray-300 { color: #4b5563; }
+  body.light .text-gray-400 { color: #6b7280; }
+  body.light .text-gray-500 { color: #9ca3af; }
+  body.light .text-white { color: #111827; }
+
+  /* Light mode borders & backgrounds */
+  body.light .border-white\/10 { border-color: rgba(0, 0, 0, 0.08); }
+  body.light .border-white\/\[0\.06\] { border-color: rgba(0, 0, 0, 0.06); }
+  body.light .border-white\/\[0\.08\] { border-color: rgba(0, 0, 0, 0.08); }
+  body.light .bg-white\/5 { background-color: rgba(0, 0, 0, 0.03); }
+  body.light .bg-white\/\[0\.02\] { background-color: rgba(0, 0, 0, 0.02); }
+  body.light .bg-white\/\[0\.03\] { background-color: rgba(0, 0, 0, 0.02); }
+  body.light .bg-white\/10 { background-color: rgba(0, 0, 0, 0.05); }
+  body.light .hover\:bg-white\/10:hover { background-color: rgba(0, 0, 0, 0.05); }
+
+  /* Light mode glass sidebar */
+  body.light .bg-surface-raised { background-color: #ffffff; }
+  body.light .bg-surface { background-color: #f9fafb; }
+}
+
+/* ── Noise Grain Overlay ── */
+@layer utilities {
+  .grain-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.018;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px 256px;
+  }
+
+  body.light .grain-overlay {
+    opacity: 0.03;
+  }
+}
+
+/* ── Animate the gradient orbs ── */
+@keyframes float-slow {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 15px) scale(0.95); }
+}
+
+@keyframes float-slow-reverse {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-25px, 18px) scale(0.97); }
+  66% { transform: translate(22px, -12px) scale(1.03); }
+}
+
+.animate-float-slow {
+  animation: float-slow 20s ease-in-out infinite;
+}
+
+.animate-float-slow-reverse {
+  animation: float-slow-reverse 25s ease-in-out infinite;
+}
+
+/* ── Prose overrides for markdown in light mode ── */
+body.light .prose-invert {
+  --tw-prose-body: #374151;
+  --tw-prose-headings: #111827;
+  --tw-prose-code: #065f46;
+}
+
+body.light .prose-code\:text-emerald-300 code {
+  color: #065f46;
+  background-color: rgba(16, 185, 129, 0.08);
+}
+
+body.light .prose-pre\:bg-white\/5 pre {
+  background-color: rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.08);
+}

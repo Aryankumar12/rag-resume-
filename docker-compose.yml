@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # ⚡ Redis Cache
+  redis_cache:
+    image: redis:alpine
+    container_name: rag_redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  # 🟢 Node.js / Express Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: rag_backend
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./backend/.env
+    environment:
+      - PORT=5000
+      - REDIS_URL=redis://redis_cache:6379
+    depends_on:
+      redis_cache:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ⚛️ React + Vite Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: rag_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
